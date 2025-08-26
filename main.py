@@ -64,17 +64,21 @@ def main():
             avg_salary = db_manager.get_avg_salary()
             print(f"Средняя зарплата: {avg_salary}")
 
+
         elif choice == '4':
             vacancies = db_manager.get_vacancies_with_higher_salary()
             for vac in vacancies:
-                salary = f"{vac[4] or '?'} - {vac[5] or '?'}"
-                print(f"{vac[2]}, Зарплата: {salary}, URL: {vac[6]}")
+                salary_from = vac[3] if vac[3] else 'не указана'
+                salary_to = vac[4] if vac[4] else 'не указана'
+                salary = f"{salary_from} - {salary_to}"
+                print(f"{vac[2]}, Зарплата: {salary}, URL: {vac[5]}")
+
 
         elif choice == '5':
             keyword = input("Введите ключевое слово: ")
             vacancies = db_manager.get_vacancies_with_keyword(keyword)
             for vac in vacancies:
-                print(f"{vac[2]}, URL: {vac[6]}")
+                print(f"{vac[2]}, URL: {vac[5]}")
 
         elif choice == '0':
             db_manager.close_connection()
